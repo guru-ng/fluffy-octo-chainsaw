@@ -64,7 +64,7 @@ const pictures: { src: string; width?: number; height?: number }[] = post?.data?
 	{
 		pictures.length > 0 && (
 			<section class="not-prose mt-10" aria-label="Gallery">
-				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<div class:list={["grid grid-cols-1 gap-4", pictures.length > 1 && "sm:grid-cols-2"]}>
 					{pictures.map((pic, i) => (
 						<a
 							href={pic.src}

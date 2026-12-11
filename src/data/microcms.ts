@@ -71,7 +71,9 @@ export type MicrocmsPost = {
 		updatedDate?: Date | undefined;
 		ogImage?: string | undefined;
 		draft: boolean;
-		coverImage?: { src: string; alt: string } | undefined;
+		coverImage?:
+			| { src: string; alt: string; width?: number | undefined; height?: number | undefined }
+			| undefined;
 		pictures: { src: string; width?: number | undefined; height?: number | undefined }[];
 		tags: string[];
 	};
@@ -139,10 +141,17 @@ function mapToPost(raw: MicrocmsRawItem): MicrocmsPost {
 			: (ogImageRaw as string | undefined);
 
 	const coverRaw = pick(raw, ["coverImage", "cover", "eyecatch", "thumbnail", "image"]) as
-		| { url?: string; alt?: string }
+		| { url?: string; alt?: string; width?: number; height?: number }
 		| undefined;
 	const coverImage =
-		coverRaw?.url != null ? { src: coverRaw.url, alt: coverRaw.alt ?? "" } : undefined;
+		coverRaw?.url != null
+			? {
+					src: coverRaw.url,
+					alt: coverRaw.alt ?? "",
+					width: coverRaw.width,
+					height: coverRaw.height,
+				}
+			: undefined;
 
 	// microCMS "multiple image" field: an array of { url, width, height } objects.
 	// The user's field is named "pictures"; accept common alternates too.
