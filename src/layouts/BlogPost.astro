@@ -4,9 +4,12 @@ import Masthead from "@/components/blog/Masthead.astro";
 import TOC from "@/components/blog/TOC.astro";
 import WebMentions from "@/components/blog/webmentions/index.astro";
 import Giscus from "@/components/blog/Giscus.astro";
+import PostNav from "@/components/blog/PostNav.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 
 import BaseLayout from "./Base.astro";
+
+type NavPost = { id: string; data: { title: string; publishDate: Date } };
 
 interface Props {
 	post: any;
@@ -14,9 +17,11 @@ interface Props {
 		id: string;
 		data: { title?: string; publishDate: Date; tags: string[] };
 	}>;
+	prevPost?: NavPost | undefined;
+	nextPost?: NavPost | undefined;
 }
 
-const { post, relatedPosts = [] } = Astro.props;
+const { post, relatedPosts = [], prevPost, nextPost } = Astro.props;
 const postData = post?.data ?? post ?? {};
 
 const { ogImage, title, description, updatedDate, publishDate } = postData;
@@ -75,6 +80,8 @@ if (contentsHtml) {
 			</div>
 		</div>
 	</article>
+
+	<PostNav next={nextPost} prev={prevPost} />
 
 	{/* Related posts */}
 	{

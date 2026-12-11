@@ -17,7 +17,15 @@ export const getStaticPaths = (async () => {
 			allPosts.push(...(items as any[]));
 		}
 
-		return allPosts.map((post) => {
+		// Newest first, matching the /posts/ list, so "previous" means older.
+		allPosts.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+		return allPosts.map((post, i) => {
+			const toNav = (p: (typeof allPosts)[number] | undefined) =>
+				p ? { id: p.id, data: { title: p.data.title, publishDate: p.data.publishDate } } : undefined;
+			const nextPost = toNav(allPosts[i - 1]);
+			const prevPost = toNav(allPosts[i + 1]);
+
 			const relatedPosts = allPosts
 				.filter(
 					(p) =>
@@ -35,7 +43,10 @@ export const getStaticPaths = (async () => {
 				})
 				.slice(0, 3);
 
-			return { params: { slug: post.id }, props: { post: post as any, relatedPosts } };
+			return {
+				params: { slug: post.id },
+				props: { post: post as any, relatedPosts, prevPost, nextPost },
+			};
 		});
 	} catch (error) {
 		console.warn("[posts/slug] Failed to fetch from microCMS, building with no post pages:", error);
@@ -45,13 +56,18 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { post, relatedPosts = [] } = Astro.props as Props;
+const { post, relatedPosts = [], prevPost, nextPost } = Astro.props as Props;
 const contents = post?.data?.contents;
 const contentsHtml = typeof contents === "string" ? contents : null;
 const pictures: { src: string; width?: number; height?: number }[] = post?.data?.pictures ?? [];
 ---
 
-<PostLayout post={post as any} relatedPosts={relatedPosts}>
+<PostLayout
+	nextPost={nextPost}
+	post={post as any}
+	prevPost={prevPost}
+	relatedPosts={relatedPosts}
+>
 	{/* TODO: richer microCMS contents rendering + TOC generation */}
 	{
 		contentsHtml !== null ? (
