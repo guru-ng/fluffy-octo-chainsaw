@@ -35,7 +35,7 @@
 		"remark-directive": "^3.0.0",
 		"sharp": "^0.33.5",
 		"unified": "^11.0.5",
-		"unist-util-visit": "^5.0.0"
+		"unist-util-visit": "^5.1.0"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.4",
