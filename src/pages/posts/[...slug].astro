@@ -1,4 +1,5 @@
 ---
+import PostGallery from "@/components/blog/PostGallery.astro";
 import PostLayout from "@/layouts/BlogPost.astro";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { getMicrocmsPostById, getMicrocmsPostsCount, getMicrocmsPosts } from "@/data/microcms";
@@ -77,30 +78,5 @@ const pictures: { src: string; width?: number; height?: number }[] = post?.data?
 		)
 	}
 
-	{
-		pictures.length > 0 && (
-			<section class="not-prose mt-10" aria-label="Gallery">
-				<div class:list={["grid grid-cols-1 gap-4", pictures.length > 1 && "sm:grid-cols-2"]}>
-					{pictures.map((pic, i) => (
-						<a
-							href={pic.src}
-							target="_blank"
-							rel="noreferrer noopener"
-							class="block overflow-hidden rounded-lg border border-accent"
-						>
-							<img
-								src={pic.src}
-								alt={`${post.data.title} — image ${i + 1}`}
-								width={pic.width}
-								height={pic.height}
-								loading="lazy"
-								decoding="async"
-								class="h-full w-full object-cover transition-transform hover:scale-105"
-							/>
-						</a>
-					))}
-				</div>
-			</section>
-		)
-	}
+	<PostGallery pictures={pictures} title={post.data.title} />
 </PostLayout>
