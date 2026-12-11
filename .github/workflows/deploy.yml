@@ -4,6 +4,10 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+  # Rebuild when content changes in microCMS (API settings > Webhook > GitHub Actions,
+  # with the trigger event set to "microcms_update"), so new posts go live on publish.
+  repository_dispatch:
+    types: [ microcms_update ]
 
 permissions:
   contents: read
