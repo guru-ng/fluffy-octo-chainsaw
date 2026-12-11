@@ -1,0 +1,42 @@
+---
+import { getPostThumbnail } from "@/data/microcms";
+
+interface Props {
+	post: {
+		id: string;
+		data: {
+			coverImage?: { src: string } | undefined;
+			pictures?: { src: string }[] | undefined;
+		};
+	};
+	class?: string;
+}
+
+const { post, class: className } = Astro.props;
+const thumb = getPostThumbnail(post.data);
+---
+
+{
+	thumb && (
+		<a
+			aria-hidden="true"
+			class:list={[
+				"border-line bg-card block shrink-0 overflow-hidden rounded-lg border",
+				className,
+			]}
+			data-astro-prefetch
+			href={`${import.meta.env.BASE_URL}posts/${post.id}/`}
+			tabindex="-1"
+		>
+			<img
+				alt=""
+				class="aspect-video h-auto w-full object-cover"
+				decoding="async"
+				height={thumb.height}
+				loading="lazy"
+				src={thumb.src}
+				width={thumb.width}
+			/>
+		</a>
+	)
+}

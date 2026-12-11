@@ -183,6 +183,37 @@ function mapToPost(raw: MicrocmsRawItem): MicrocmsPost {
 	};
 }
 
+const THUMB_WIDTH = 480;
+const THUMB_HEIGHT = 270;
+
+/**
+ * Thumbnail for post lists: the cover image, or else the first gallery picture.
+ * microCMS-hosted images are resized and cropped to 16:9 WebP by the microCMS
+ * image API, so lists never download the full-size original.
+ */
+export function getPostThumbnail(data: {
+	coverImage?: { src: string } | undefined;
+	pictures?: { src: string }[] | undefined;
+}): { src: string; width: number; height: number } | undefined {
+	const src = data.coverImage?.src ?? data.pictures?.[0]?.src;
+	if (!src) return undefined;
+
+	let thumbSrc = src;
+	try {
+		const url = new URL(src);
+		if (url.hostname === "images.microcms-assets.io") {
+			url.searchParams.set("w", String(THUMB_WIDTH));
+			url.searchParams.set("h", String(THUMB_HEIGHT));
+			url.searchParams.set("fit", "crop");
+			url.searchParams.set("fm", "webp");
+			thumbSrc = url.toString();
+		}
+	} catch {
+		// Not an absolute URL; use it as is.
+	}
+	return { src: thumbSrc, width: THUMB_WIDTH, height: THUMB_HEIGHT };
+}
+
 export async function getMicrocmsPosts(params: {
 	limit: number;
 	offset: number;

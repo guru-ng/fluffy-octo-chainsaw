@@ -1,5 +1,6 @@
 ---
 import PostPreview from "@/components/blog/PostPreview.astro";
+import PostThumb from "@/components/blog/PostThumb.astro";
 import ProjectMark from "@/components/ProjectMark.astro";
 import { getMicrocmsPosts } from "@/data/microcms";
 import { projects } from "@/data/projects";
@@ -230,7 +231,10 @@ const values = [
 						<ul class="hm-posts" role="list">
 							{allPostsByDate.map((p) => (
 								<li class="hm-post hm-rv">
-									<PostPreview post={p} />
+									<div class="hm-post-text">
+										<PostPreview post={p} />
+									</div>
+									<PostThumb class="w-24 sm:w-32" post={p} />
 								</li>
 							))}
 						</ul>
@@ -699,11 +703,18 @@ const values = [
 		gap: 1rem;
 	}
 	.hm-post {
-		display: grid;
-		gap: 0.5rem;
-		grid-template-columns: auto 1fr;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
 		padding: 1rem 0;
 		border-bottom: 1px solid var(--color-line);
+	}
+	.hm-post-text {
+		display: grid;
+		flex: 1;
+		min-width: 0;
+		gap: 0.5rem;
+		grid-template-columns: auto 1fr;
 	}
 	/* CTA */
 	.hm-big {
@@ -782,7 +793,7 @@ const values = [
 		.hm-big {
 			padding: 5.5rem 0;
 		}
-		.hm-post {
+		.hm-post-text {
 			grid-template-columns: 1fr;
 		}
 	}
