@@ -8,7 +8,7 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 		data: {
 			title?: string;
 			description?: string;
-			publishDate?: Date;
+			publishDate: Date;
 			draft?: boolean;
 		};
 	};

@@ -1,6 +1,7 @@
 ---
 import Pagination from "@/components/Paginator.astro";
 import PostPreview from "@/components/blog/PostPreview.astro";
+import PostThumb from "@/components/blog/PostThumb.astro";
 import PageLayout from "@/layouts/Base.astro";
 import { getMicrocmsPosts, getMicrocmsPostsCount } from "@/data/microcms";
 import type { GetStaticPaths, Page } from "astro";
@@ -64,8 +65,11 @@ const paginationProps = {
 	<ul class="space-y-4">
 		{
 			page.data.map((p: any) => (
-				<li class="grid gap-2 sm:grid-cols-[auto_1fr] sm:[&_q]:col-start-2">
-					<PostPreview post={p} withDesc />
+				<li class="flex items-start gap-4">
+					<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-[auto_1fr] sm:[&_q]:col-start-2">
+						<PostPreview post={p} withDesc />
+					</div>
+					<PostThumb class="w-24 sm:w-40" post={p} />
 				</li>
 			))
 		}

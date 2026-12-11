@@ -119,6 +119,7 @@ public/            Static files (profile photo, icon, social card)
 The site builds to static files in `dist/`.
 
 - `.github/workflows/deploy.yml` builds on every push to `main` and publishes to GitHub Pages. Add `MICROCMS_SERVICE_DOMAIN` and `MICROCMS_API_KEY` as repository secrets under Settings, Secrets and variables, Actions.
+- snjv.club is served by the `fluffy-octo-chainsaw` Cloudflare Worker (Workers Builds, connected to this repo). Posts are only fetched at build time, so publishing in microCMS needs a rebuild: add a Deploy Hook under the Worker's Settings, Builds, then in microCMS open the `blog` API, API settings, Webhook, and add a custom webhook that POSTs to the hook URL on publish, unpublish and delete. You can also rebuild by hand from the Worker's Deployments page.
 - `wrangler.jsonc` serves `dist/` as static assets on Cloudflare.
 - `.github/workflows/ci.yml` runs `astro check` and a build on pushes and pull requests to `main`.
 
