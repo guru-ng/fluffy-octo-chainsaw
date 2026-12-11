@@ -198,20 +198,29 @@ export function getPostThumbnail(data: {
 	const src = data.coverImage?.src ?? data.pictures?.[0]?.src;
 	if (!src) return undefined;
 
-	let thumbSrc = src;
+	const thumbSrc = resizeMicrocmsImage(src, {
+		w: THUMB_WIDTH,
+		h: THUMB_HEIGHT,
+		fit: "crop",
+		fm: "webp",
+	});
+	return { src: thumbSrc, width: THUMB_WIDTH, height: THUMB_HEIGHT };
+}
+
+/**
+ * Add microCMS image API parameters (e.g. { h: 768, fm: "webp" }) to an image
+ * hosted on images.microcms-assets.io. Other URLs are returned unchanged.
+ */
+export function resizeMicrocmsImage(src: string, params: Record<string, string | number>): string {
 	try {
 		const url = new URL(src);
-		if (url.hostname === "images.microcms-assets.io") {
-			url.searchParams.set("w", String(THUMB_WIDTH));
-			url.searchParams.set("h", String(THUMB_HEIGHT));
-			url.searchParams.set("fit", "crop");
-			url.searchParams.set("fm", "webp");
-			thumbSrc = url.toString();
-		}
+		if (url.hostname !== "images.microcms-assets.io") return src;
+		for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
+		return url.toString();
 	} catch {
 		// Not an absolute URL; use it as is.
+		return src;
 	}
-	return { src: thumbSrc, width: THUMB_WIDTH, height: THUMB_HEIGHT };
 }
 
 export async function getMicrocmsPosts(params: {

@@ -1,0 +1,54 @@
+---
+import FormattedDate from "@/components/FormattedDate.astro";
+
+type NavPost = { id: string; data: { title: string; publishDate: Date } };
+
+interface Props {
+	/** The next older post. */
+	prev?: NavPost | undefined;
+	/** The next newer post. */
+	next?: NavPost | undefined;
+}
+
+const { prev, next } = Astro.props;
+const href = (p: NavPost) => `${import.meta.env.BASE_URL}posts/${p.id}/`;
+const card =
+	"panel group hover:border-accent flex min-h-11 flex-col gap-1 p-5 no-underline transition-colors";
+---
+
+<nav aria-label="More posts" class="border-line mt-16 border-t pt-8">
+	{
+		(prev || next) && (
+			<div class="grid gap-4 sm:grid-cols-2">
+				{prev ? (
+					<a class={card} data-astro-prefetch href={href(prev)} rel="prev">
+						<span class="text-mut text-sm">← Previous post</span>
+						<span class="text-accent-2 group-hover:text-accent line-clamp-2 font-medium">
+							{prev.data.title}
+						</span>
+						<FormattedDate class="text-mut text-sm" date={prev.data.publishDate} />
+					</a>
+				) : (
+					<span aria-hidden="true" class="hidden sm:block" />
+				)}
+				{next && (
+					<a
+						class={`${card} sm:items-end sm:text-right`}
+						data-astro-prefetch
+						href={href(next)}
+						rel="next"
+					>
+						<span class="text-mut text-sm">Next post →</span>
+						<span class="text-accent-2 group-hover:text-accent line-clamp-2 font-medium">
+							{next.data.title}
+						</span>
+						<FormattedDate class="text-mut text-sm" date={next.data.publishDate} />
+					</a>
+				)}
+			</div>
+		)
+	}
+	<div class="mt-6 flex justify-center">
+		<a class="pill" href={`${import.meta.env.BASE_URL}posts/`}>All posts</a>
+	</div>
+</nav>
